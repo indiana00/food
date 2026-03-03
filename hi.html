@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>萬鈞匯知茶座 • 網上下單平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', system-ui, sans-serif;
+        }
+        
+        .tail-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .menu-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .cart-slide {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        
+        .cart-slide.open {
+            transform: translateX(0);
+        }
+        
+        .category-tab {
+            position: relative;
+        }
+        
+        .category-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #f59e0b;
+            border-radius: 9999px;
+        }
+        
+        .item-image {
+            background: linear-gradient(135deg, #f3e8ff, #e0f2fe);
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-orange-50 via-amber-50 to-white min-h-screen">
+    <div class="tail-container">
+        <!-- Header -->
+        <header class="bg-white border-b shadow-sm sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-x-4">
+                    <div class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-inner">
+                        🍜
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-orange-600">萬鈞匯知茶座</h1>
+                        <p class="text-xs text-orange-500 -mt-1">Indiana Chung 代言人 • 快啲嚟買啦！</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-8">
+                    <!-- 購物車按鈕 -->
+                    <button onclick="toggleCart()" 
+                            class="flex items-center gap-x-3 bg-white border-2 border-orange-500 hover:bg-orange-50 text-orange-600 px-6 py-3 rounded-3xl font-medium transition-all">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        <span class="font-semibold">購物車</span>
+                        <span id="cart-count" 
+                              class="bg-orange-500 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    
+                    <div class="text-right">
+                        <div class="text-sm text-gray-500">今天日期</div>
+                        <div class="font-medium text-orange-600">2026年3月3日</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分類導航 -->
+            <nav class="bg-white border-t px-6">
+                <div class="max-w-7xl mx-auto flex gap-x-10 text-sm font-medium">
+                    <button onclick="switchTab(0)" id="tab-0"
+                            class="category-tab active py-5 px-2 text-orange-600">熟食類</button>
+                    <button onclick="switchTab(1)" id="tab-1"
+                            class="category-tab py-5 px-2 text-gray-600 hover:text-orange-600">小食類</button>
+                    <button onclick="switchTab(2)" id="tab-2"
+                            class="category-tab py-5 px-2 text-gray-600 hover:text-orange-600">飲品類</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-6 py-8">
+            <!-- 熟食類 -->
+            <section id="section-0" class="tab-content">
+                <h2 class="text-3xl font-bold text-orange-700 mb-8 flex items-center gap-x-3">
+                    <span class="text-4xl">🍲</span> 熟食類
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- 項目由 JS 動態生成 -->
+                </div>
+            </section>
+
+            <!-- 小食類 -->
+            <section id="section-1" class="tab-content hidden">
+                <h2 class="text-3xl font-bold text-orange-700 mb-8 flex items-center gap-x-3">
+                    <span class="text-4xl">🍪</span> 小食類
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- 項目由 JS 動態生成 -->
+                </div>
+            </section>
+
+            <!-- 飲品類 -->
+            <section id="section-2" class="tab-content hidden">
+                <h2 class="text-3xl font-bold text-orange-700 mb-8 flex items-center gap-x-3">
+                    <span class="text-4xl">🥤</span> 飲品類
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- 項目由 JS 動態生成 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 購物車側邊欄 -->
+    <div id="cart-panel" 
+         class="cart-slide fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 overflow-hidden flex flex-col">
+        
+        <div class="p-6 border-b flex items-center justify-between bg-orange-50">
+            <h3 class="text-2xl font-bold text-orange-700">您的購物車</h3>
+            <button onclick="toggleCart()" class="text-3xl text-gray-400 hover:text-gray-600">✕</button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 p-6 overflow-auto space-y-6">
+            <!-- 動態生成 -->
+        </div>
+        
+        <div class="border-t p-6 bg-white">
+            <div class="flex justify-between text-lg mb-4">
+                <span class="font-medium text-gray-600">總計</span>
+                <span id="cart-total" class="font-bold text-3xl text-orange-600">$0.0</span>
+            </div>
+            
+            <button onclick="placeOrder()" 
+                    class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-5 rounded-3xl text-xl shadow-lg transition-all active:scale-95">
+                提交訂單 🍔
+            </button>
+            
+            <p class="text-center text-xs text-gray-400 mt-4">只限校園內取餐 • 付款方式：現金 / 八達通</p>
+        </div>
+    </div>
+
+    <!-- 底部浮動提示 -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white shadow-xl rounded-3xl px-8 py-3 flex items-center gap-x-4 text-sm border border-orange-200 z-40">
+        <span class="text-orange-500">📍</span>
+        <span class="font-medium">萬鈞匯知茶座 • Indiana Chung 推薦</span>
+    </div>
+
+    <script>
+        // ==================== 菜單資料 ====================
+        const menuData = [
+            // 熟食類 (0)
+            [
+                { id: 1, name: "香辣雞脾下脾", price: 13, category: 0, icon: "🍗" },
+                { id: 2, name: "薯餅", price: 8, category: 0, icon: "🥔" },
+                { id: 3, name: "午餐肉", price: 4.5, category: 0, icon: "🥩" },
+                { id: 4, name: "腸仔", price: 4, category: 0, icon: "🌭" },
+                { id: 5, name: "雞翼", price: 3.5, category: 0, icon: "🍗" },
+                { id: 6, name: "燒賣 (6粒)", price: 9, category: 0, icon: "🥟" },
+                { id: 7, name: "魚蛋 (5粒)", price: 9, category: 0, icon: "🐟" },
+                { id: 8, name: "豬柳漢堡", price: 4, category: 0, icon: "🍔" },
+                { id: 9, name: "牛肉球", price: 5, category: 0, icon: "🥩" },
+                { id: 10, name: "雞翼", price: 6, category: 0, icon: "🍗" },
+                { id: 11, name: "珍珠雞", price: 15, category: 0, icon: "🍚" },
+                { id: 12, name: "公仔碗麵 (沙嗲牛肉麵)", price: 14, category: 0, icon: "🍜" },
+                { id: 13, name: "合味道杯麵", price: 13, category: 0, icon: "🍜" },
+                { id: 14, name: "印尼撈麵", price: 12, category: 0, icon: "🍜" },
+                { id: 15, name: "五香肉丁", price: 10, category: 0, icon: "🥩" },
+                { id: 16, name: "三文治", price: 14, category: 0, icon: "🥪" },
+                { id: 17, name: "手卷", price: 13, category: 0, icon: "🌯" }
+            ],
+            // 小食類 (1)
+            [
+                { id: 18, name: "森永果汁糖", price: 13, category: 1, icon: "🍬" },
+                { id: 19, name: "健達繽紛樂", price: 13, category: 1, icon: "🍫" },
+                { id: 20, name: "品客薯片", price: 13, category: 1, icon: "🥔" },
+                { id: 21, name: "朱古力豆", price: 10, category: 1, icon: "🍫" },
+                { id: 22, name: "蝦條", price: 10, category: 1, icon: "🦐" },
+                { id: 23, name: "栗一燒", price: 7, category: 1, icon: "🌰" },
+                { id: 24, name: "OREO", price: 5, category: 1, icon: "🍪" },
+                { id: 25, name: "旺旺厚燒苔", price: 4, category: 1, icon: "🍘" },
+                { id: 26, name: "小老板夾心紫卷", price: 4, category: 1, icon: "🥨" },
+                { id: 27, name: "超味魚片", price: 3.5, category: 1, icon: "🐟" },
+                { id: 28, name: "包裝動物餅", price: 4, category: 1, icon: "🦒" },
+                { id: 29, name: "30g小小酥", price: 4, category: 1, icon: "🥨" },
+                { id: 30, name: "大發魚絲", price: 4, category: 1, icon: "🐟" },
+                { id: 31, name: "可樂糖", price: 4, category: 1, icon: "🍬" },
+                { id: 32, name: "百力滋", price: 4.5, category: 1, icon: "🥨" },
+                { id: 33, name: "魚仔餅", price: 11, category: 1, icon: "🐟" },
+                { id: 34, name: "型仔橡皮糖", price: 10, category: 1, icon: "🍬" },
+                { id: 35, name: "恐龍谷脆果", price: 8, category: 1, icon: "🦕" },
+                { id: 36, name: "媽咪面", price: 8, category: 1, icon: "🍜" },
+                { id: 37, name: "朱古力批", price: 7, category: 1, icon: "🍫" },
+                { id: 38, name: "阿華田", price: 6, category: 1, icon: "🥛" },
+                { id: 39, name: "旺旺QQ糖", price: 6, category: 1, icon: "🍬" },
+                { id: 40, name: "芝士圈", price: 3.5, category: 1, icon: "🧀" },
+                { id: 41, name: "熱浪薯片 大", price: 3, category: 1, icon: "🥔" },
+                { id: 42, name: "熱浪薯片 細", price: 3, category: 1, icon: "🥔" },
+                { id: 43, name: "菲林卷糖", price: 14, category: 1, icon: "🍬" },
+                { id: 44, name: "麥提莎 37g", price: 7, category: 1, icon: "🍫" },
+                { id: 45, name: "麥提莎", price: 7, category: 1, icon: "🍫" },
+                { id: 46, name: "珍寶珠", price: 3.5, category: 1, icon: "🍭" },
+                { id: 47, name: "蘇打餅", price: 3.5, category: 1, icon: "🥨" },
+                { id: 48, name: "芒果布甸", price: 3, category: 1, icon: "🥭" },
+                { id: 49, name: "細豆腐花", price: 4, category: 1, icon: "🍮" },
+                { id: 50, name: "法式多士", price: 4, category: 1, icon: "🍞" },
+                { id: 51, name: "珍珍牛仔片", price: 4.5, category: 1, icon: "🥩" }
+            ],
+            // 飲品類 (2)
+            [
+                { id: 52, name: "各款罐裝汽水 (+C、可樂、雪碧)", price: 9, category: 2, icon: "🥤" },
+                { id: 53, name: "提子 (罐裝)", price: 9, category: 2, icon: "🍇" },
+                { id: 54, name: "冰極檸檬茶 (罐裝)", price: 9, category: 2, icon: "🍋" },
+                { id: 55, name: "朱古力奶", price: 7, category: 2, icon: "🥛" },
+                { id: 56, name: "道地飲品 (罐裝)", price: 10, category: 2, icon: "🥤" },
+                { id: 57, name: "全部罐裝飲品", price: 9, category: 2, icon: "🥫" },
+                { id: 58, name: "包裝鈣思寶", price: 6, category: 2, icon: "🥛" },
+                { id: 59, name: "維他紙包飲品 果汁 (250ml)", price: 6, category: 2, icon: "🧃" },
+                { id: 60, name: "維他奶、麥精、燕麥奶 (250ml)", price: 7, category: 2, icon: "🥛" },
+                { id: 61, name: "紙包全部飲品 (330ml)", price: 8, category: 2, icon: "🧃" },
+                { id: 62, name: "樽裝汽水 (全部)", price: 11, category: 2, icon: "🧴" },
+                { id: 63, name: "鴻福堂雪梨茶樽裝", price: 11, category: 2, icon: "🍐" },
+                { id: 64, name: "冰紅茶樽裝", price: 11, category: 2, icon: "🧊" },
+                { id: 65, name: "咖啡 (樽裝)", price: 12, category: 2, icon: "☕" },
+                { id: 66, name: "道地飲品 (樽裝)", price: 13, category: 2, icon: "🧴" },
+                { id: 67, name: "維他奶·麥精 (樽裝)", price: 11, category: 2, icon: "🥛" },
+                { id: 68, name: "維他樽裝飲品", price: 11, category: 2, icon: "🥤" },
+                { id: 69, name: "水動樂 (樽裝)", price: 13, category: 2, icon: "💧" },
+                { id: 70, name: "細水", price: 6, category: 2, icon: "💧" },
+                { id: 71, name: "大水", price: 8, category: 2, icon: "💧" },
+                { id: 72, name: "清涼爽", price: 9, category: 2, icon: "🧊" }
+            ]
+        ];
+
+        let cart = [];
+
+        // ==================== Tailwind 初始化 ====================
+        function initTailwind() {
+            // 已經透過 CDN 載入
+        }
+
+        // ==================== 渲染菜單項目 ====================
+        function renderMenu() {
+            menuData.forEach((categoryItems, catIndex) => {
+                const container = document.querySelector(`#section-${catIndex} > div`);
+                container.innerHTML = '';
+                
+                categoryItems.forEach(item => {
+                    const cardHTML = `
+                        <div class="menu-card bg-white rounded-3xl overflow-hidden border border-orange-100 shadow">
+                            <div class="item-image h-44 flex items-center justify-center text-7xl border-b">
+                                ${item.icon}
+                            </div>
+                            <div class="p-5">
+                                <div class="font-medium text-lg leading-tight min-h-[56px]">${item.name}</div>
+                                <div class="flex items-end justify-between mt-4">
+                                    <div>
+                                        <span class="text-3xl font-bold text-orange-600">$${item.price}</span>
+                                        <span class="text-xs text-orange-400">/份</span>
+                                    </div>
+                                    <button onclick="addToCart(${item.id})"
+                                            class="bg-orange-500 hover:bg-orange-600 text-white w-10 h-10 rounded-2xl flex items-center justify-center text-2xl shadow transition-all active:scale-90">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+                        </div>`;
+                    container.innerHTML += cardHTML;
+                });
+            });
+        }
+
+        // ==================== 加入購物車 ====================
+        function addToCart(id) {
+            let item = null;
+            for (let cat of menuData) {
+                item = cat.find(i => i.id === id);
+                if (item) break;
+            }
+            
+            const existing = cart.find(cartItem => cartItem.id === id);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            renderCart();
+            
+            // 簡單動畫
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-24 left-1/2 -translate-x-1/2 bg-green-600 text-white text-sm px-6 py-3 rounded-3xl shadow-xl flex items-center gap-2 z-50";
+            toast.innerHTML = `✅ 已加入 <span class="font-bold">${item.name}</span>`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.remove(), 1800);
+        }
+
+        // ==================== 更新購物車數量 ====================
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count');
+            let totalItems = 0;
+            cart.forEach(item => totalItems += item.quantity);
+            countEl.textContent = totalItems;
+        }
+
+        // ==================== 渲染購物車 ====================
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <div class="text-6xl mb-4">🛒</div>
+                        <p class="font-medium">購物車是空的</p>
+                        <p class="text-xs mt-2">快啲加啲嘢啦～</p>
+                    </div>`;
+                document.getElementById('cart-total').textContent = '$0.0';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                
+                const itemHTML = `
+                <div class="flex gap-4 bg-orange-50 rounded-2xl p-4">
+                    <div class="text-4xl w-12">${item.icon}</div>
+                    <div class="flex-1">
+                        <div class="font-medium leading-tight">${item.name}</div>
+                        <div class="text-orange-600 font-bold mt-1">$${item.price} × ${item.quantity}</div>
+                    </div>
+                    <div class="text-right flex flex-col justify-between items-end">
+                        <button onclick="removeFromCart(${index})" 
+                                class="text-red-400 hover:text-red-600 text-xl">✕</button>
+                        <div class="flex items-center gap-1 bg-white rounded-3xl border px-1">
+                            <button onclick="changeQuantity(${index}, -1)" 
+                                    class="quantity-btn text-orange-500 hover:bg-orange-100">-</button>
+                            <span class="px-3 font-medium text-lg">${item.quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)" 
+                                    class="quantity-btn text-orange-500 hover:bg-orange-100">+</button>
+                        </div>
+                    </div>
+                </div>`;
+                container.innerHTML += itemHTML;
+            });
+            
+            document.getElementById('cart-total').textContent = `$${total.toFixed(1)}`;
+        }
+
+        function changeQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity < 1) cart[index].quantity = 1;
+            renderCart();
+            updateCartCount();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+            updateCartCount();
+        }
+
+        // ==================== 切換分類 ====================
+        function switchTab(tabIndex) {
+            // 隱藏所有 section
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // 顯示目標
+            document.getElementById(`section-${tabIndex}`).classList.remove('hidden');
+            
+            // 更新 tab 樣式
+            document.querySelectorAll('.category-tab').forEach((tab, idx) => {
+                if (idx === tabIndex) {
+                    tab.classList.add('active', 'text-orange-600');
+                    tab.classList.remove('text-gray-600');
+                } else {
+                    tab.classList.remove('active', 'text-orange-600');
+                    tab.classList.add('text-gray-600');
+                }
+            });
+        }
+
+        // ==================== 開關購物車 ====================
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            panel.classList.toggle('open');
+        }
+
+        // ==================== 提交訂單 ====================
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('🛒 購物車是空的呀！');
+                return;
+            }
+            
+            let total = 0;
+            let orderText = "🎉 訂單成功提交！\n\n";
+            
+            cart.forEach(item => {
+                const sub = item.price * item.quantity;
+                total += sub;
+                orderText += `• ${item.name} × ${item.quantity}   $${sub.toFixed(1)}\n`;
+            });
+            
+            orderText += `\n總金額：$${total.toFixed(1)}\n\n`;
+            orderText += "📍 萬鈞匯知茶座\n";
+            orderText += "請於茶座櫃檯出示此頁面取餐\n";
+            orderText += "感謝支持！Indiana Chung 祝您食得開心～";
+            
+            alert(orderText);
+            
+            // 清空購物車
+            cart = [];
+            renderCart();
+            updateCartCount();
+            toggleCart();
+        }
+
+        // ==================== 初始化 ====================
+        function initialize() {
+            initTailwind();
+            renderMenu();
+            updateCartCount();
+            renderCart();
+            
+            // 預設顯示第一個分類
+            document.getElementById('section-0').classList.remove('hidden');
+            
+            // 鍵盤快捷鍵：Esc 關閉購物車
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const panel = document.getElementById('cart-panel');
+                    if (panel.classList.contains('open')) toggleCart();
+                }
+            });
+            
+            console.log('%c✅ 萬鈞匯知茶座網上下單平台已就緒！\n由 Grok 為 Indiana Chung 特製 ❤️', 'color:#f59e0b; font-family:monospace');
+        }
+
+        // 啟動！
+        window.onload = initialize;
+    </script>
+</body>
+</html>
